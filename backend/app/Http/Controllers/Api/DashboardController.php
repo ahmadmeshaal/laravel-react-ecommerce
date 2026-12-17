@@ -1,0 +1,3 @@
+<?php
+namespace App\Http\Controllers\Api;use App\Http\Controllers\Controller;use App\Http\Resources\OrderResource;use App\Models\Category;use App\Models\Order;use App\Models\Product;use App\Models\User;
+class DashboardController extends Controller{public function __invoke(){return ['total_users'=>User::count(),'total_categories'=>Category::count(),'total_products'=>Product::count(),'total_orders'=>Order::count(),'total_revenue'=>Order::with('items')->where('status','completed')->get()->sum(fn($o)=>$o->total),'latest_orders'=>OrderResource::collection(Order::with(['user','items.product'])->latest()->take(5)->get())];}}
